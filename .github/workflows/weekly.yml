@@ -1,0 +1,54 @@
+name: Weekly Skill Digest
+
+on:
+  schedule:
+    # Every Monday at 01:00 UTC (09:00 Asia/Shanghai)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Lookback days for active rising Skill repos'
+        required: false
+        default: '30'
+      top:
+        description: 'Top N items per board'
+        required: false
+        default: '10'
+
+permissions:
+  contents: write
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Collect weekly top skills
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '30' }}"
+          TOP="${{ github.event.inputs.top || '10' }}"
+          node src/cli.mjs --days "$DAYS" --top "$TOP"
+
+      - name: Commit and push updated site & snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update weekly skills digest ($(date -u +%Y-%m-%d))"
+            git push
+          fi

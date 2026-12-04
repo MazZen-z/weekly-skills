@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub 每周精选 Skill · 每榜 Top 10 · 2026-W49</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #656d76;
+      --border: #d0d7de; --accent: #0969da; --accent-soft: #ddf4ff;
+      --green-bg: #dafbe1; --green-text: #1a7f37;
+      --amber-bg: #fff8c5; --amber-text: #9a6700;
+      --purple-bg: #fbefff; --purple-text: #8250df;
+      --chip-bg: #eff1f3;
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8b949e;
+      --border: #30363d; --accent: #58a6ff; --accent-soft: #1f2d3d;
+      --green-bg: #12261e; --green-text: #3fb950;
+      --amber-bg: #2b2111; --amber-text: #d29922;
+      --purple-bg: #271b38; --purple-text: #bc8cff;
+      --chip-bg: #21262d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; padding: 28px 16px 56px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .title-block h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-block p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .recent-weeks {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-bottom: 16px; padding: 10px 14px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .recent-label { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-right: 4px; }
+    .week-pill {
+      display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--chip-bg); color: var(--text);
+      font-size: 0.8rem; font-weight: 500; text-decoration: none;
+    }
+    .week-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .week-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .archive-select, .theme-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.85rem; cursor: pointer;
+    }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .tab-btn {
+      background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 14px;
+      color: var(--muted); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-size: 0.8rem; cursor: pointer;
+    }
+    .pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .notice {
+      background: var(--accent-soft); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.88rem; margin-bottom: 16px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 11px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-header { display: flex; align-items: flex-start; gap: 8px; }
+    .rank { font-weight: 700; color: var(--accent); font-size: 0.95rem; padding-top: 2px; }
+    .repo-title { font-weight: 600; font-size: 1.02rem; color: var(--text); text-decoration: none; word-break: break-all; flex: 1; }
+    .repo-title:hover { color: var(--accent); text-decoration: underline; }
+    .star-group { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+    .stars { font-size: 0.85rem; font-weight: 600; color: var(--amber-text); }
+    .delta-badge { font-size: 0.72rem; font-weight: 600; background: var(--green-bg); color: var(--green-text); padding: 1px 6px; border-radius: 999px; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { font-size: 0.74rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .new-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--green-bg); color: var(--green-text); }
+    .badge-single { background: var(--accent-soft); color: var(--accent); }
+    .badge-collection { background: var(--purple-bg); color: var(--purple-text); }
+    .badge-eco { background: var(--chip-bg); color: var(--muted); }
+    .badge-category { background: var(--chip-bg); color: var(--text); }
+    .section .label { font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+    .section p { font-size: 0.88rem; }
+    .skill-chips, .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-chip { background: var(--chip-bg); color: var(--text); font-size: 0.74rem; padding: 2px 7px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tag { background: var(--accent-soft); color: var(--accent); font-size: 0.73rem; padding: 2px 8px; border-radius: 999px; }
+    .card-footer {
+      margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .meta-left { display: flex; flex-wrap: wrap; gap: 8px; }
+    .actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .action-btn {
+      background: var(--chip-bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.76rem; cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .action-link, .visit-btn { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .action-link:hover, .visit-btn:hover { text-decoration: underline; }
+    .empty-state {
+      text-align: center; padding: 48px 16px; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: 12px; margin-top: 12px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>GitHub 每周精选 Skill（每榜 Top 10）</h1>
+        <p>周期：2026-W49（星标排行 Top 10 + 本周飙升 Top 10） · 更新于 2026-12-04</p>
+      </div>
+      <div class="controls">
+        <select class="archive-select" id="archiveSelect" aria-label="切换往期周报">
+          <option value="./index.html">最新周报</option><option value="./archive/2026-W49.html">2026-W49 (2026-12-04)</option>
+        </select>
+        <button type="button" class="theme-btn" id="themeToggle">🌓 切换主题</button>
+      </div>
+    </header>
+
+    <div class="recent-weeks" aria-label="最近一个月周报直达"><span class="recent-label">📅 最近 4 周：</span><a class="week-pill active" href="./index.html">2026-W49 · 最新</a></div>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="stars">⭐ 星标排行 (10)</button>
+      <button type="button" class="tab-btn" data-tab="rising">📈 本周飙升 (10)</button>
+    </nav>
+
+    <section class="filters">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="搜索 Skill 名称、核心内容、用途或标签..." />
+      </div>
+      <div class="pill-row" id="categoryPills">
+        <button type="button" class="pill active" data-cat="全部">全部</button><button type="button" class="pill" data-cat="编程开发">编程开发</button><button type="button" class="pill" data-cat="Agent工作流">Agent工作流</button><button type="button" class="pill" data-cat="前端设计">前端设计</button><button type="button" class="pill" data-cat="调试测试">调试测试</button><button type="button" class="pill" data-cat="文档写作">文档写作</button><button type="button" class="pill" data-cat="效率工具">效率工具</button>
+      </div>
+      <div class="pill-row" id="kindPills">
+        <button type="button" class="pill active" data-kind="all">全部类型</button>
+        <button type="button" class="pill" data-kind="single">单 Skill</button>
+        <button type="button" class="pill" data-kind="collection">Skill 合集</button>
+      </div>
+    </section>
+
+    <section id="panel-stars" class="tab-panel">
+      <div class="grid">
+    <article class="card"
+      data-search="morluto/rea 包含 8 个 skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。optimize rea providers and shared analysis workflows for agent context, latency, cpu, and memory while preserving correctness and evidence. use for analysis bottlenecks and cache or query design; ci/test-suite optimizati... rea analysis optimization agent工作流 rea-analysis-optimization rea-artifact-format rea-bug-fix rea-changelog-update rea-ci-tests-audit rea-tool-design reverse-engineer-anything reverse-engineer-anything agent-skills ai android claude-code cli cpp dsh-plugin html java javascript linux mcp nodejs python rea react rust security touhou typescript"
+      data-category="Agent工作流"
+      data-kind="collection">
+      <div class="card-header">
+        <span class="rank">#1</span>
+        <a class="repo-title" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">morluto/rea</a>
+        <div class="star-group">
+          <span class="stars">⭐ 488,998</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-collection">合集 · 8 个 Skill</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/test-suite optimizati...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>REA analysis optimization</p>
+      </div>
+
+      <div class="skill-chips"><span class="skill-chip">rea-analysis-optimization</span><span class="skill-chip">rea-artifact-format</span><span class="skill-chip">rea-bug-fix</span><span class="skill-chip">rea-changelog-update</span><span class="skill-chip more">+4</span></div>
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai</span><span class="tag">android</span><span class="tag">claude-code</span><span class="tag">cli</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2026-04-14</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add morluto/rea">复制安装命令</button>
+          <a class="action-link" href="https://github.com/morluto/rea/blob/main/.agents/skills/rea-analysis-optimization/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="dietrichgebert/ponytail 包含 12 个 skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。makes your ai agent think like the laziest senior dev in the room. the best code is the code you never wrote. 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 agent工作流 ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review ponytail ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review ponytail agent-skills ai-agents claude claude-code claude-code-plugin cursor-rules developer-tools llm prompt-engineering yagni"
+      data-category="Agent工作流"
+      data-kind="collection">
+      <div class="card-header">
+        <span class="rank">#2</span>
+        <a class="repo-title" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener noreferrer">DietrichGebert/ponytail</a>
+        <div class="star-group">
+          <span class="stars">⭐ 204,529</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-collection">合集 · 12 个 Skill</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 12 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      <div class="skill-chips"><span class="skill-chip">ponytail-audit</span><span class="skill-chip">ponytail-debt</span><span class="skill-chip">ponytail-gain</span><span class="skill-chip">ponytail-help</span><span class="skill-chip more">+8</span></div>
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude</span><span class="tag">claude-code</span><span class="tag">claude-code-plugin</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 JavaScript</span>
+          <span class="meta-item">🕒 创建 2026-06-12</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add DietrichGebert/ponytail">复制安装命令</button>
+          <a class="action-link" href="https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-audit/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="garrytan/gstack picks the right gstack skill: planning, review, qa, shipping, docs, security or design. use for: gstack, which gstack skill, route this with gstack. (gstack) !~/.claude/skills/gstack/bin/gstack-skill-load start --skill &quot;gstack&quot; --model &quot;claude&quot; 调试测试 gstack agent-skills ai-agents claude-code code-review codex"
+      data-category="调试测试"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#3</span>
+        <a class="repo-title" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">garrytan/gstack</a>
+        <div class="star-group">
+          <span class="stars">⭐ 142,466</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">调试测试</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>!~/.claude/skills/gstack/bin/gstack-skill-load start --skill &quot;gstack&quot; --model &quot;claude&quot;</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude-code</span><span class="tag">code-review</span><span class="tag">codex</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2026-03-11</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add garrytan/gstack">复制安装命令</button>
+          <a class="action-link" href="https://github.com/garrytan/gstack/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="blader/humanizer agent skill that removes signs of ai-generated writing from text 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 文档写作 humanizer agent-skills ai-humanizer ai-writing chatgpt claude claude-code codex cursor humanize-ai-text humanizer llm prompt-engineering writing-tools"
+      data-category="文档写作"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#4</span>
+        <a class="repo-title" href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader/humanizer</a>
+        <div class="star-group">
+          <span class="stars">⭐ 76,878</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">文档写作</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Agent skill that removes signs of AI-generated writing from text</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-humanizer</span><span class="tag">ai-writing</span><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-01-18</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add blader/humanizer">复制安装命令</button>
+          <a class="action-link" href="https://github.com/blader/humanizer/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="alchaincyf/nuwa-skill 女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏xx」「女娲」「造人」「xx的思维方式」「做个xx视角」「更新xx的skill」「升级xx的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 english triggers... 「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。 编程开发 nuwa-skill agent-skills ai-agents claude-code claude-code-skills claude-skills codex cursor decision-making deepseek-harness dsh-plugin gemini-cli hermes-agent huashu-skills mental-models nuwa-skill openclaw opencode persona prompt-engineering skills"
+      data-category="编程开发"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#5</span>
+        <a class="repo-title" href="https://github.com/alchaincyf/nuwa-skill" target="_blank" rel="noopener noreferrer">alchaincyf/nuwa-skill</a>
+        <div class="star-group">
+          <span class="stars">⭐ 39,716</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">编程开发</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 English triggers...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude-code</span><span class="tag">claude-code-skills</span><span class="tag">claude-skills</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-04-05</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add alchaincyf/nuwa-skill">复制安装命令</button>
+          <a class="action-link" href="https://github.com/alchaincyf/nuwa-skill/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/alchaincyf/nuwa-skill" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="anthropics/skills 包含 20 个 skill（template、academy-guide、algorithmic-art、brand-guidelines等）。public repository for agent skills 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 agent工作流 agent-skills"
+      data-category="Agent工作流"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#6</span>
+        <a class="repo-title" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills</a>
+        <div class="star-group">
+          <span class="stars">⭐ 204,207</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 20 个 Skill（template、academy-guide、algorithmic-art、brand-guidelines等）。Public repository for Agent Skills</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2025-09-22</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/anthropics/skills.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="leonxlnx/taste-skill agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic ai pages 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 前端设计 agent-skills ai-agents anti-slop claude-code codex cursor design-system frontend landing-page ui-design web-design"
+      data-category="前端设计"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#7</span>
+        <a class="repo-title" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener noreferrer">Leonxlnx/taste-skill</a>
+        <div class="star-group">
+          <span class="stars">⭐ 125,391</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">前端设计</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">anti-slop</span><span class="tag">claude-code</span><span class="tag">codex</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 JavaScript</span>
+          <span class="meta-item">🕒 创建 2026-02-19</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/Leonxlnx/taste-skill.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="addyosmani/agent-skills 包含 26 个 skill（accessibility-engineering、api-and-interface-design、browser-testing-with-devtools、ci-cd-and-automation等）。production-grade engineering skills for ai coding agents. 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 agent工作流 agent-skills antigravity claude-code codex cursor skills"
+      data-category="Agent工作流"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#8</span>
+        <a class="repo-title" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener noreferrer">addyosmani/agent-skills</a>
+        <div class="star-group">
+          <span class="stars">⭐ 122,534</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 26 个 Skill（accessibility-engineering、api-and-interface-design、browser-testing-with-devtools、ci-cd-and-automation等）。Production-grade engineering skills for AI coding agents.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">antigravity</span><span class="tag">claude-code</span><span class="tag">codex</span><span class="tag">cursor</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 JavaScript</span>
+          <span class="meta-item">🕒 创建 2026-02-15</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/addyosmani/agent-skills.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/addyosmani/agent-skills" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="pbakaus/impeccable the design vocabulary for your coding agent. steer with polish and bolder, review with critique and audit, catch ai slop before it ships. 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 调试测试 agent-skills ai anti-slop design slop"
+      data-category="调试测试"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#9</span>
+        <a class="repo-title" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">pbakaus/impeccable</a>
+        <div class="star-group">
+          <span class="stars">⭐ 121,798</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">调试测试</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai</span><span class="tag">anti-slop</span><span class="tag">design</span><span class="tag">slop</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Rust</span>
+          <span class="meta-item">🕒 创建 2025-11-16</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/pbakaus/impeccable.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="thedotmack/claude-mem persistent context across sessions for every agent – captures everything your agent does during sessions, compresses it with ai, and injects relevant context back into future sessions. works with claude code, openclaw, c... &amp;nbsp;&amp;nbsp;&amp;nbsp; &amp;nbsp;&amp;nbsp;&amp;nbsp; 编程开发 ai ai-agents ai-memory anthropic artificial-intelligence chromadb claude claude-agent-sdk claude-agents claude-code claude-code-plugin claude-skills embeddings long-term-memory mem0 memory-engine openmemory rag sqlite supermemory"
+      data-category="编程开发"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#10</span>
+        <a class="repo-title" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener noreferrer">thedotmack/claude-mem</a>
+        <div class="star-group">
+          <span class="stars">⭐ 121,690</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">编程开发</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, C...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>&amp;nbsp;&amp;nbsp;&amp;nbsp; &amp;nbsp;&amp;nbsp;&amp;nbsp;</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">ai</span><span class="tag">ai-agents</span><span class="tag">ai-memory</span><span class="tag">anthropic</span><span class="tag">artificial-intelligence</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2025-08-31</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/thedotmack/claude-mem.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/thedotmack/claude-mem" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+      <div class="empty-state hidden" id="empty-stars">没有符合当前筛选条件的星标排行 Skill，试试清空搜索词或切换分类。</div>
+    </section>
+
+    <section id="panel-rising" class="tab-panel hidden">
+      <div class="notice">首周已建立基准快照，下周起自动展示本周新增 Star 飙升榜；以下暂展示近期活跃热门 Skill。</div>
+      <div class="grid">
+    <article class="card"
+      data-search="morluto/rea 包含 8 个 skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。optimize rea providers and shared analysis workflows for agent context, latency, cpu, and memory while preserving correctness and evidence. use for analysis bottlenecks and cache or query design; ci/test-suite optimizati... rea analysis optimization agent工作流 rea-analysis-optimization rea-artifact-format rea-bug-fix rea-changelog-update rea-ci-tests-audit rea-tool-design reverse-engineer-anything reverse-engineer-anything agent-skills ai android claude-code cli cpp dsh-plugin html java javascript linux mcp nodejs python rea react rust security touhou typescript"
+      data-category="Agent工作流"
+      data-kind="collection">
+      <div class="card-header">
+        <span class="rank">#1</span>
+        <a class="repo-title" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">morluto/rea</a>
+        <div class="star-group">
+          <span class="stars">⭐ 488,998</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-collection">合集 · 8 个 Skill</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/test-suite optimizati...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>REA analysis optimization</p>
+      </div>
+
+      <div class="skill-chips"><span class="skill-chip">rea-analysis-optimization</span><span class="skill-chip">rea-artifact-format</span><span class="skill-chip">rea-bug-fix</span><span class="skill-chip">rea-changelog-update</span><span class="skill-chip more">+4</span></div>
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai</span><span class="tag">android</span><span class="tag">claude-code</span><span class="tag">cli</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2026-04-14</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add morluto/rea">复制安装命令</button>
+          <a class="action-link" href="https://github.com/morluto/rea/blob/main/.agents/skills/rea-analysis-optimization/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="dietrichgebert/ponytail 包含 12 个 skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。makes your ai agent think like the laziest senior dev in the room. the best code is the code you never wrote. 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 agent工作流 ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review ponytail ponytail-audit ponytail-debt ponytail-gain ponytail-help ponytail-review ponytail agent-skills ai-agents claude claude-code claude-code-plugin cursor-rules developer-tools llm prompt-engineering yagni"
+      data-category="Agent工作流"
+      data-kind="collection">
+      <div class="card-header">
+        <span class="rank">#2</span>
+        <a class="repo-title" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener noreferrer">DietrichGebert/ponytail</a>
+        <div class="star-group">
+          <span class="stars">⭐ 204,529</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-collection">合集 · 12 个 Skill</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>包含 12 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      <div class="skill-chips"><span class="skill-chip">ponytail-audit</span><span class="skill-chip">ponytail-debt</span><span class="skill-chip">ponytail-gain</span><span class="skill-chip">ponytail-help</span><span class="skill-chip more">+8</span></div>
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude</span><span class="tag">claude-code</span><span class="tag">claude-code-plugin</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 JavaScript</span>
+          <span class="meta-item">🕒 创建 2026-06-12</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add DietrichGebert/ponytail">复制安装命令</button>
+          <a class="action-link" href="https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-audit/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/DietrichGebert/ponytail" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="garrytan/gstack picks the right gstack skill: planning, review, qa, shipping, docs, security or design. use for: gstack, which gstack skill, route this with gstack. (gstack) !~/.claude/skills/gstack/bin/gstack-skill-load start --skill &quot;gstack&quot; --model &quot;claude&quot; 调试测试 gstack agent-skills ai-agents claude-code code-review codex"
+      data-category="调试测试"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#3</span>
+        <a class="repo-title" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">garrytan/gstack</a>
+        <div class="star-group">
+          <span class="stars">⭐ 142,466</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">调试测试</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>!~/.claude/skills/gstack/bin/gstack-skill-load start --skill &quot;gstack&quot; --model &quot;claude&quot;</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude-code</span><span class="tag">code-review</span><span class="tag">codex</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2026-03-11</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add garrytan/gstack">复制安装命令</button>
+          <a class="action-link" href="https://github.com/garrytan/gstack/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="blader/humanizer agent skill that removes signs of ai-generated writing from text 点击下方链接查看 skill.md 或仓库 readme 获取详细用法。 文档写作 humanizer agent-skills ai-humanizer ai-writing chatgpt claude claude-code codex cursor humanize-ai-text humanizer llm prompt-engineering writing-tools"
+      data-category="文档写作"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#4</span>
+        <a class="repo-title" href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader/humanizer</a>
+        <div class="star-group">
+          <span class="stars">⭐ 76,878</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">文档写作</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Agent skill that removes signs of AI-generated writing from text</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-humanizer</span><span class="tag">ai-writing</span><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-01-18</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add blader/humanizer">复制安装命令</button>
+          <a class="action-link" href="https://github.com/blader/humanizer/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="alchaincyf/nuwa-skill 女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏xx」「女娲」「造人」「xx的思维方式」「做个xx视角」「更新xx的skill」「升级xx的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 english triggers... 「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。 编程开发 nuwa-skill agent-skills ai-agents claude-code claude-code-skills claude-skills codex cursor decision-making deepseek-harness dsh-plugin gemini-cli hermes-agent huashu-skills mental-models nuwa-skill openclaw opencode persona prompt-engineering skills"
+      data-category="编程开发"
+      data-kind="single">
+      <div class="card-header">
+        <span class="rank">#5</span>
+        <a class="repo-title" href="https://github.com/alchaincyf/nuwa-skill" target="_blank" rel="noopener noreferrer">alchaincyf/nuwa-skill</a>
+        <div class="star-group">
+          <span class="stars">⭐ 39,716</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-single">单 Skill</span>
+        <span class="badge badge-category">编程开发</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 English triggers...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">claude-code</span><span class="tag">claude-code-skills</span><span class="tag">claude-skills</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-04-05</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="npx skills add alchaincyf/nuwa-skill">复制安装命令</button>
+          <a class="action-link" href="https://github.com/alchaincyf/nuwa-skill/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+          <a class="visit-btn" href="https://github.com/alchaincyf/nuwa-skill" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="code-yeongyu/oh-my-openagent omo: just type &quot;mass ulw&quot; keyword with your prompt. now you are the master of graph engineering. english | 简体中文 | 日本語 | русский | 한국어 | español | français | deutsch | português (brasil) | italiano agent工作流 ai ai-agents anthropic chatgpt claude claude-skills codex cursor gemini ide openai opencode orchestration tui typescript"
+      data-category="Agent工作流"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#6</span>
+        <a class="repo-title" href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener noreferrer">code-yeongyu/oh-my-openagent</a>
+        <div class="star-group">
+          <span class="stars">⭐ 71,323</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">Agent工作流</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>OmO: Just type &quot;mass ulw&quot; keyword with your prompt. Now you are the master of graph engineering.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">ai</span><span class="tag">ai-agents</span><span class="tag">anthropic</span><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 TypeScript</span>
+          <span class="meta-item">🕒 创建 2025-12-03</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/code-yeongyu/oh-my-openagent.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/code-yeongyu/oh-my-openagent" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="ayghri/i-have-adhd a skill to stop your coding agent from burying the answer. adhd-friendly output. adhd-friendly outputs. no adhd diagnosis needed! 编程开发 adhd claude- claude-code-plugin claude-skills developer-tools productivity"
+      data-category="编程开发"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#7</span>
+        <a class="repo-title" href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener noreferrer">ayghri/i-have-adhd</a>
+        <div class="star-group">
+          <span class="stars">⭐ 64,134</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">编程开发</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>A skill to stop your coding agent from burying the answer. ADHD-friendly output.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>ADHD-friendly outputs. No ADHD diagnosis needed!</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">adhd</span><span class="tag">claude-</span><span class="tag">claude-code-plugin</span><span class="tag">claude-skills</span><span class="tag">developer-tools</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-05-13</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/ayghri/i-have-adhd.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="obsidianmd/obsidian-skills teach your agent to use obsidian and open formats including markdown, bases, json canvas. agent skills for use with obsidian. 文档写作 agents agentskills bases chatgpt claude claude-code claude-skills cli codex defuddle grok-bot hermes jsoncanvas knap markdown md obsidian openclaw opencode skills"
+      data-category="文档写作"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#8</span>
+        <a class="repo-title" href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener noreferrer">obsidianmd/obsidian-skills</a>
+        <div class="star-group">
+          <span class="stars">⭐ 56,194</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">文档写作</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>Agent Skills for use with Obsidian.</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agents</span><span class="tag">agentskills</span><span class="tag">bases</span><span class="tag">chatgpt</span><span class="tag">claude</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Shell</span>
+          <span class="meta-item">🕒 创建 2026-01-02</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/obsidianmd/obsidian-skills.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/obsidianmd/obsidian-skills" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="virgiliojr94/book-to-skill turn books and documents into structured, on-demand agent skills — ready to study, reference, and apply knowledge across ai agents. english · русский · 简体中文 · 日本語 文档写作 agent-skills ai-agents book-to-skill context-engineering document-processing edtech knowledge-base knowledge-management llm pdf-to-markdown rag self-study study-tools"
+      data-category="文档写作"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#9</span>
+        <a class="repo-title" href="https://github.com/virgiliojr94/book-to-skill" target="_blank" rel="noopener noreferrer">virgiliojr94/book-to-skill</a>
+        <div class="star-group">
+          <span class="stars">⭐ 39,670</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">文档写作</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>English · Русский · 简体中文 · 日本語</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">agent-skills</span><span class="tag">ai-agents</span><span class="tag">book-to-skill</span><span class="tag">context-engineering</span><span class="tag">document-processing</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-05-01</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/virgiliojr94/book-to-skill.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/virgiliojr94/book-to-skill" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  
+    <article class="card"
+      data-search="elementalsouls/claude-bughunter a claude code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure... a self-contained claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (633 now individually cited &amp; auditable) across 24 core vulnerability classe... 调试测试 ai-security anthropic application-security bug-bounty bugbounty bugcrowd claude claude-code claude-skills ethical-hacking hackerone offensive-security pentesting red-team security-tools web-security"
+      data-category="调试测试"
+      data-kind="ecosystem">
+      <div class="card-header">
+        <span class="rank">#10</span>
+        <a class="repo-title" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener noreferrer">elementalsouls/Claude-BugHunter</a>
+        <div class="star-group">
+          <span class="stars">⭐ 34,948</span>
+          
+        </div>
+      </div>
+
+      <div class="badges-row">
+        
+        <span class="badge badge-eco">相关生态</span>
+        <span class="badge badge-category">调试测试</span>
+      </div>
+
+      <div class="section">
+        <div class="label">核心内容</div>
+        <p>A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure...</p>
+      </div>
+
+      <div class="section">
+        <div class="label">主要用处</div>
+        <p>A self-contained Claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (633 now individually cited &amp; auditable) across 24 core vulnerability classe...</p>
+      </div>
+
+      
+      <div class="tags"><span class="tag">ai-security</span><span class="tag">anthropic</span><span class="tag">application-security</span><span class="tag">bug-bounty</span><span class="tag">bugbounty</span></div>
+
+      <div class="card-footer">
+        <div class="meta-left">
+          <span class="meta-item">💻 Python</span>
+          <span class="meta-item">🕒 创建 2026-05-05</span>
+        </div>
+        <div class="actions">
+          <button type="button" class="action-btn copy-btn" data-copy="git clone https://github.com/elementalsouls/Claude-BugHunter.git">复制安装命令</button>
+          
+          <a class="visit-btn" href="https://github.com/elementalsouls/Claude-BugHunter" target="_blank" rel="noopener noreferrer">查看仓库 →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+      <div class="empty-state hidden" id="empty-rising">没有符合当前筛选条件的飙升 Skill，试试清空搜索词或切换分类。</div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem("weekly-skills-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("weekly-skills-theme", next);
+      });
+
+      document.getElementById("archiveSelect").addEventListener("change", function (e) {
+        if (e.target.value) {
+          window.location.href = e.target.value;
+        }
+      });
+
+      let activeTab = "stars";
+      let activeCategory = "全部";
+      let activeKind = "all";
+      let keyword = "";
+
+      function applyFilters() {
+        ["stars", "rising"].forEach(function (tabName) {
+          const panel = document.getElementById("panel-" + tabName);
+          const cards = panel.querySelectorAll(".card");
+          let visibleCount = 0;
+
+          cards.forEach(function (card) {
+            const matchKw = !keyword || (card.dataset.search || "").includes(keyword);
+            const matchCat = activeCategory === "全部" || card.dataset.category === activeCategory;
+            const matchKind = activeKind === "all" || card.dataset.kind === activeKind;
+            const show = matchKw && matchCat && matchKind;
+            card.classList.toggle("hidden", !show);
+            if (show) visibleCount++;
+          });
+
+          const emptyEl = document.getElementById("empty-" + tabName);
+          if (emptyEl) {
+            emptyEl.classList.toggle("hidden", visibleCount > 0);
+          }
+        });
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          document.getElementById("panel-stars").classList.toggle("hidden", activeTab !== "stars");
+          document.getElementById("panel-rising").classList.toggle("hidden", activeTab !== "rising");
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", function (e) {
+        keyword = e.target.value.trim().toLowerCase();
+        applyFilters();
+      });
+
+      document.getElementById("categoryPills").addEventListener("click", function (e) {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll("#categoryPills .pill").forEach(function (p) {
+          p.classList.toggle("active", p === btn);
+        });
+        applyFilters();
+      });
+
+      document.getElementById("kindPills").addEventListener("click", function (e) {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        activeKind = btn.dataset.kind;
+        document.querySelectorAll("#kindPills .pill").forEach(function (p) {
+          p.classList.toggle("active", p === btn);
+        });
+        applyFilters();
+      });
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".copy-btn");
+        if (!btn) return;
+        const text = btn.dataset.copy || "";
+        if (!text) return;
+        copyText(text).then(function () {
+          const orig = btn.textContent;
+          btn.textContent = "已复制 ✓";
+          setTimeout(function () {
+            btn.textContent = orig;
+          }, 1400);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

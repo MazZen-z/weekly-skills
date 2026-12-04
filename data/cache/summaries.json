@@ -1,0 +1,320 @@
+{
+  "EL4CTEO/fast-anything@2026-12-03T19:47:49Z@fallback": {
+    "content": "Speed up a slow Python, Node.js/TypeScript, Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R or PowerShell app by porting its hottest pure functions to Rust and proving each port gives the same results on real recorded calls....",
+    "usage": "The fast-anything CLI measures, records, builds, checks and swaps. You write the Rust. (The same steps are MCP tools: fast_scan, fast_port, fast_verify, fast_enable, fast_bench, fast_report; fast_languages and fast_docto...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "DeadInternetStudios/100x-engineer-skill@2026-12-04T06:03:29Z@fallback": {
+    "content": "包含 28 个 Skill（100x-adhd、100x-bakeoff、100x-continue、100x-grind等）。100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+    "usage": "No more \"almost works\" agentic coding",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "danielwh2/sprite-stacking@2026-11-28T19:43:57Z@fallback": {
+    "content": "Agent skill: turn four pixel art views into fake-3D sprites you can spin. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Pi.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "Moh4696/inkworks-skill@2026-11-25T13:53:35Z@fallback": {
+    "content": "Inkworks: an agent skill for interactive 3D how-it-works pages drawn like an engineering sheet.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "SamuelZ12/research-sources@2026-11-30T23:27:26Z@fallback": {
+    "content": "Use for direct reads or searches web search misses on X/Twitter, LinkedIn posts and profiles, Instagram posts and reels, Reddit and Hacker News, YouTube videos and transcripts, or Apple App Store reviews. Also checks whi...",
+    "usage": "rsrc is read-only. For GitHub, use the gh CLI. Web search covers everything else.",
+    "category": "效率工具",
+    "summarizedBy": "fallback"
+  },
+  "erkamyaman/rea-games@2026-12-04T07:31:49Z@fallback": {
+    "content": "Reverse-engineer a game's behavior and rebuild it in another engine (web, Godot, Bevy, Unity) with proof it matches. Use when the user wants to clone, port, remake or understand how a game works, or says \"rea this game\"....",
+    "usage": "You rebuild a game from what it does, and prove it. The loop is: record the original, write the spec, build the port, verify, fix, repeat. Never call a port done until rea-games verify says every case is identical.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "mocasus/unprompted@2026-12-04T04:59:31Z@fallback": {
+    "content": "包含 7 个 Skill（unprompted-a11y、unprompted-code、unprompted-copywriting、unprompted-direction等）。Art-directed web design engine & anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 & shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "scrolltide/ai-studio-skill@2026-12-03T12:30:00Z@fallback": {
+    "content": "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "blotato/contentskills@2026-12-04T04:59:43Z@fallback": {
+    "content": "包含 13 个 Skill（brand-brief、collage、content-coach、generate等）。Capture or update a small business owner's brand brief — what they sell, who buys, the action they want readers to take, recent stories, and voice. Saves to brand-brief.md so other content skills can reference it. Trigge...",
+    "usage": "You capture a small business owner's context once, save it to a file, and let every other content skill reference it. Without this, AI output is generic. With it, every post is specific to their business, audience, and v...",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "JamesDimachkie/make-the-film@2026-11-30T05:22:03Z@fallback": {
+    "content": "Agent skill for coding agents making short films and motion pieces with synced picture and sound from an open brief",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "itsthecsguy/ratchet@2026-12-02T23:56:32Z@fallback": {
+    "content": "包含 2 个 Skill（repo-conventions、ts-service）。Conventions for working in this repository (package manager, commits, tests, lockfile). Use when installing dependencies, running tests or committing.",
+    "usage": "These apply to every change in this repository. Each section is one convention: the sentence an agent reads, the rule that checks it, and a task that tempts an agent to break it.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "LuminaBench/lumina-sfx@2026-11-28T00:25:20Z@fallback": {
+    "content": "An offline sound studio for coding agents. Shape a single keypress or layer a coastal storm from 2,882 editable sound effects. Export WAVs for games, apps and videos.",
+    "usage": "Headphones on. Hear footsteps circle you, step out of the rain, then hear the same jet from the cockpit and the ground. Watch the film · Try the soundboard",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "trycarlos/carlos@2026-12-04T03:02:15Z@fallback": {
+    "content": "A web-first mobile OS built on Linux, where websites and PWAs feel like native apps: it is like ChromeOS for phones.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "eust-w/open-robotics-plugin@2026-11-30T09:56:55Z@fallback": {
+    "content": "包含 27 个 Skill（blender-creation、fr3-duo-control、i2rt-yam-bringup、i2rt-yam-ik等）。Creates physically calibrated, articulated, PBR-textured 3D MuJoCo assets (MJCF model.xml, .mjz, mjSpec) from scratch using headless Blender (bpy, bmesh, blender_mesh_utils, asset_build_utils), convex collision synthesis...",
+    "usage": "Authoring 3D MuJoCo Assets from Scratch in Blender (bpy / bmesh + PBR)",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "pritamux/gridlines@2026-11-22T12:02:57Z@fallback": {
+    "content": "An agent skill for alignment passes: draw guide lines down an interface, find every item that misses its line, fix the padding.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "sergiobanhos/generate-icons@2026-11-26T12:22:40Z@fallback": {
+    "content": "Generates a complete, original icon library that matches your project's design system. It reads the project's tokens, theme, fonts and the icons already in use, derives a style sheet (grid, stroke or fill, tones, radius,...",
+    "usage": "Build an icon library that looks like it was always part of this project. The center of the work is matching the person's design system: read what the project already says about color, shape, weight and type, turn that i...",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "f/family-migration-story@2026-11-26T14:09:33Z@fallback": {
+    "content": "Soy ağacından kaynaklı aile tarihi raporu ve Türkçe seslendirmeli göç haritası videosu üreten Claude Code skill'i",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "EnesKeremAYDIN/SeniorMode@2026-11-30T17:55:15Z@fallback": {
+    "content": "Real-world engineering knowledge for AI coding agents.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "uxpilot-ai/frontend-design-skill@2026-11-25T19:40:41Z@fallback": {
+    "content": "Free frontend design skill for Claude Code, Codex and Cursor: designs your UI on a UX Pilot canvas, then builds it in your code",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "oil-oil/oil-slide@2026-12-04T09:29:22Z@fallback": {
+    "content": "包含 2 个 Skill（oil-slide、skill）。AI presentation generator for agents: designs the whole deck as images first, then rebuilds every slide as editable HTML and native PPTX. Also 3:4 Xiaohongshu carousels. 先出整套设计稿，再变成能改字的 PPT。Web app: slide.oiloil.org",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-04T09:43:02Z@fallback": {
+    "content": "包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Reverse engineer anything with agents, from app behavior down to native binaries.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "DietrichGebert/ponytail@2026-11-22T02:31:58Z@fallback": {
+    "content": "包含 12 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "anthropics/skills@2026-12-03T05:36:07Z@fallback": {
+    "content": "包含 20 个 Skill（template、academy-guide、algorithmic-art、brand-guidelines等）。Public repository for Agent Skills",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-04T09:32:42Z@fallback": {
+    "content": "包含 72 个 Skill（gstack、autoplan、benchmark-models、benchmark等）。Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "Leonxlnx/taste-skill@2026-12-04T05:16:39Z@fallback": {
+    "content": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "addyosmani/agent-skills@2026-12-03T05:46:19Z@fallback": {
+    "content": "包含 26 个 Skill（accessibility-engineering、api-and-interface-design、browser-testing-with-devtools、ci-cd-and-automation等）。Production-grade engineering skills for AI coding agents.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-04T09:32:02Z@fallback": {
+    "content": "包含 27 个 Skill（impeccable、impeccable、impeccable、impeccable等）。The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "paperclipai/paperclip@2026-12-04T09:43:37Z@fallback": {
+    "content": "包含 86 个 Skill（agentmail、complain、paperclip-board、paperclip-converting-plans-to-tasks等）。The open-source app everyone uses to manage agents at work",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "tt-a1i/archify@2026-12-01T15:08:30Z@fallback": {
+    "content": "包含 6 个 Skill（archify-pr、archify、archify-review、archify-tuning等）。Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "heygen-com/hyperframes@2026-12-04T09:38:59Z@fallback": {
+    "content": "包含 29 个 Skill（figma、hyperframes-cli、hyperframes-registry、hyperframes等）。Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "career-ops-hq/career-ops@2026-12-04T09:23:11Z@fallback": {
+    "content": "包含 15 个 Skill（apify、gmail、h1b-sponsor、notion等）。Open-source AI job search agent and job finder: scan job boards, score each job 1-5 against your CV before you apply, tailor an ATS-friendly resume and cover letter, get interview prep and an application tracker. It help...",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "效率工具",
+    "summarizedBy": "fallback"
+  },
+  "mvanhorn/last30days-skill@2026-12-04T06:29:53Z@fallback": {
+    "content": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "效率工具",
+    "summarizedBy": "fallback"
+  },
+  "cathrynlavery/diagram-design@2026-12-01T23:45:54Z@fallback": {
+    "content": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "blader/humanizer@2026-11-19T18:53:14Z@fallback": {
+    "content": "Agent skill that removes signs of AI-generated writing from text",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "coreyhaines31/marketingskills@2026-12-03T19:59:49Z@fallback": {
+    "content": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "emilkowalski/skills@2026-12-02T15:34:18Z@fallback": {
+    "content": "Skills for Designers and Engineers.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "K-Dense-AI/scientific-agent-skills@2026-11-30T09:18:39Z@fallback": {
+    "content": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medici...",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "效率工具",
+    "summarizedBy": "fallback"
+  },
+  "alibaba/open-code-review@2026-12-04T08:58:04Z@fallback": {
+    "content": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS,...",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "CherryHQ/cherry-studio@2026-12-04T09:43:01Z@fallback": {
+    "content": "Your AI workspace for models, agents, and productivity.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-04T09:58:25Z@fallback": {
+    "content": "Reverse engineer anything with agents, from app behavior down to native binaries.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-04T09:58:44Z@fallback": {
+    "content": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "Leonxlnx/taste-skill@2026-12-04T09:53:28Z@fallback": {
+    "content": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-04T09:52:01Z@fallback": {
+    "content": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "nexu-io/open-design@2026-12-04T05:51:52Z@fallback": {
+    "content": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange fe...",
+    "usage": "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-04T10:13:12Z@fallback": {
+    "content": "包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/test-suite optimizati...",
+    "usage": "REA analysis optimization",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-04T10:03:33Z@fallback": {
+    "content": "Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)",
+    "usage": "!~/.claude/skills/gstack/bin/gstack-skill-load start --skill \"gstack\" --model \"claude\"",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "alchaincyf/nuwa-skill@2026-11-21T09:57:56Z@fallback": {
+    "content": "女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。 两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。 触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。 模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。 English triggers...",
+    "usage": "「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "thedotmack/claude-mem@2026-12-04T02:49:40Z@fallback": {
+    "content": "Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, C...",
+    "usage": "&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "code-yeongyu/oh-my-openagent@2026-12-04T09:17:49Z@fallback": {
+    "content": "OmO: Just type \"mass ulw\" keyword with your prompt. Now you are the master of graph engineering.",
+    "usage": "English | 简体中文 | 日本語 | Русский | 한국어 | Español | Français | Deutsch | Português (Brasil) | Italiano",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "ayghri/i-have-adhd@2026-12-01T16:31:24Z@fallback": {
+    "content": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
+    "usage": "ADHD-friendly outputs. No ADHD diagnosis needed!",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "obsidianmd/obsidian-skills@2026-11-26T17:50:16Z@fallback": {
+    "content": "Teach your agent to use Obsidian and open formats including Markdown, Bases, JSON Canvas.",
+    "usage": "Agent Skills for use with Obsidian.",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "virgiliojr94/book-to-skill@2026-12-03T23:53:10Z@fallback": {
+    "content": "Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and apply knowledge across AI agents.",
+    "usage": "English · Русский · 简体中文 · 日本語",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "elementalsouls/Claude-BugHunter@2026-12-04T05:28:42Z@fallback": {
+    "content": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure...",
+    "usage": "A self-contained Claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (633 now individually cited & auditable) across 24 core vulnerability classe...",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  }
+}
