@@ -54,6 +54,7 @@ async function main() {
   const outputDir = path.resolve(ROOT_DIR, values["output-dir"] || "docs");
   const snapshotsDir = path.join(ROOT_DIR, "data", "snapshots");
   const cachePath = path.join(ROOT_DIR, "data", "cache", "summaries.json");
+  const treeCachePath = path.join(ROOT_DIR, "data", "cache", "trees.json");
 
   const ghToken = process.env.GITHUB_TOKEN || "";
   const llmApiKey = process.env.LLM_API_KEY || "";
@@ -70,6 +71,7 @@ async function main() {
     days,
     top,
     token: ghToken,
+    treeCachePath,
   });
 
   const previousSnapshot = findPreviousSnapshot(snapshotsDir, weekId);

@@ -1,5 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
+
 const GITHUB_API = "https://api.github.com";
 const RAW_BASE = "https://raw.githubusercontent.com";
+
+const DEDICATED_SKILL_TOPICS = new Set([
+  "agent-skills",
+  "claude-skills",
+  "claude-code-skills",
+  "codex-skills",
+  "cursor-skills",
+  "claude-code-plugin",
+]);
+
+const AI_AGENT_REGEX =
+  /\b(claude|codex|cursor|agent|agents|mcp|copilot|llm|antigravity|windsurf|opencode|openclaw|gemini|skill\.md|ai-agent|coding-agent)\b/i;
 
 function formatDateDaysAgo(days) {
   const date = new Date(Date.now() - days * 86400000);
@@ -30,7 +45,7 @@ async function runWithConcurrency(items, concurrency, worker) {
   return results;
 }
 
-function normalizeRepo(rawRepo) {
+function normalizeRepo(rawRepo, { broadTopicOnly = false } = {}) {
   return {
     fullName: rawRepo.full_name,
     name: rawRepo.name,
@@ -46,22 +61,105 @@ function normalizeRepo(rawRepo) {
     fork: Boolean(rawRepo.fork),
     archived: Boolean(rawRepo.archived),
     disabled: Boolean(rawRepo.disabled),
+    _broadTopicOnly: broadTopicOnly,
   };
 }
 
-function mergeCandidates(rawItems) {
+function mergeTaggedCandidates(taggedBatches) {
   const map = new Map();
-  for (const item of rawItems) {
-    if (!item || !item.full_name) continue;
-    const repo = normalizeRepo(item);
-    if (repo.fork || repo.archived || repo.disabled) continue;
-    const key = repo.fullName.toLowerCase();
-    const existing = map.get(key);
-    if (!existing || repo.stars > existing.stars) {
-      map.set(key, repo);
+  for (const { items, broadTopicOnly } of taggedBatches) {
+    for (const item of items) {
+      if (!item || !item.full_name) continue;
+      const repo = normalizeRepo(item, { broadTopicOnly });
+      if (repo.fork || repo.archived || repo.disabled) continue;
+      const key = repo.fullName.toLowerCase();
+      const existing = map.get(key);
+      if (!existing) {
+        map.set(key, repo);
+      } else {
+        if (repo.stars > existing.stars) {
+          map.set(key, {
+            ...repo,
+            _broadTopicOnly: existing._broadTopicOnly && repo._broadTopicOnly,
+          });
+        } else {
+          existing._broadTopicOnly = existing._broadTopicOnly && repo._broadTopicOnly;
+        }
+      }
     }
   }
   return Array.from(map.values());
+}
+
+function loadTreeCache(cachePath) {
+  if (!cachePath || !fs.existsSync(cachePath)) {
+    return {};
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveTreeCache(cachePath, cache) {
+  if (!cachePath) return;
+  fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+  fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2), "utf8");
+}
+
+function matchesAiAgent(repo) {
+  const haystack = [repo.fullName, repo.description, ...(repo.topics || [])].join(" ");
+  return AI_AGENT_REGEX.test(haystack);
+}
+
+function hasDedicatedTopic(repo) {
+  return (repo.topics || []).some((t) => DEDICATED_SKILL_TOPICS.has(String(t).toLowerCase()));
+}
+
+/**
+ * Determine whether an enriched repository qualifies as an AI Agent Skill repo.
+ */
+export function isQualifiedSkillRepo(repo) {
+  if (!repo || repo.fork || repo.archived || repo.disabled) {
+    return false;
+  }
+  if (/^awesome-/i.test(repo.name || "") && !repo.verifiedSkill) {
+    return false;
+  }
+  if (repo.verifiedSkill) {
+    return true;
+  }
+  if (repo._broadTopicOnly) {
+    return hasDedicatedTopic(repo);
+  }
+  if (repo.hasSecondaryMarker) {
+    return true;
+  }
+  if (repo.inspected) {
+    return hasDedicatedTopic(repo);
+  }
+  return true;
+}
+
+/**
+ * Filter qualified skill repos and rank STRICTLY by GitHub stars descending.
+ */
+export function selectQualifiedRepos(enrichedRepos, { top = 10 } = {}) {
+  const qualified = enrichedRepos.filter(isQualifiedSkillRepo).sort((a, b) => {
+    const starDiff = (b.stars ?? 0) - (a.stars ?? 0);
+    if (starDiff !== 0) return starDiff;
+    if (Boolean(a.verifiedSkill) !== Boolean(b.verifiedSkill)) {
+      return a.verifiedSkill ? -1 : 1;
+    }
+    return String(a.fullName || "").localeCompare(String(b.fullName || ""));
+  });
+
+  return {
+    starRepos: qualified.slice(0, top),
+    watchlistRepos: qualified,
+  };
 }
 
 /**
@@ -89,7 +187,7 @@ export function createGitHubClient({ token } = {}) {
     return headers;
   }
 
-  async function requestJson(url, resourceHint = "core") {
+  async function requestJson(url, resourceHint = "core", timeoutMs = 20000) {
     if (resourceHint === "search" && state.searchRateLimited) {
       return null;
     }
@@ -100,7 +198,7 @@ export function createGitHubClient({ token } = {}) {
     try {
       const resp = await fetch(url, {
         headers: buildHeaders(),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(timeoutMs),
       });
 
       const resource = resp.headers.get("x-ratelimit-resource") || resourceHint;
@@ -157,7 +255,7 @@ export function createGitHubClient({ token } = {}) {
 
   async function inspectRepoTree(fullName, defaultBranch) {
     const url = `${GITHUB_API}/repos/${fullName}/git/trees/${encodeURIComponent(defaultBranch)}?recursive=1`;
-    const data = await requestJson(url, "core");
+    const data = await requestJson(url, "core", 30000);
     if (!data || !Array.isArray(data.tree)) {
       return {
         inspected: false,
@@ -171,10 +269,13 @@ export function createGitHubClient({ token } = {}) {
     }
 
     const blobs = data.tree.filter((entry) => entry.type === "blob" && typeof entry.path === "string");
+    const isTemplatePath = (p) => /(^|\/)(template|templates|example|examples)\//i.test(p);
     const skillFiles = blobs
       .map((entry) => entry.path)
       .filter((p) => /(^|\/)SKILL\.md$/i.test(p))
       .sort((a, b) => {
+        const tmplDiff = Number(isTemplatePath(a)) - Number(isTemplatePath(b));
+        if (tmplDiff !== 0) return tmplDiff;
         const depthDiff = a.split("/").length - b.split("/").length;
         return depthDiff !== 0 ? depthDiff : a.localeCompare(b);
       });
@@ -191,7 +292,7 @@ export function createGitHubClient({ token } = {}) {
     );
 
     const repoShortName = fullName.split("/")[1] || fullName;
-    const skillNames = skillFiles.map((p) => deriveSkillName(p, repoShortName));
+    const skillNames = Array.from(new Set(skillFiles.map((p) => deriveSkillName(p, repoShortName))));
     const kind = skillFiles.length > 1 ? "collection" : skillFiles.length === 1 ? "single" : "ecosystem";
 
     return {
@@ -230,7 +331,7 @@ export function createGitHubClient({ token } = {}) {
     const rootSkill = await fetchRawText(fullName, defaultBranch, "SKILL.md", 200);
     if (rootSkill) {
       return {
-        inspected: true,
+        inspected: false,
         skillFiles: ["SKILL.md"],
         skillNames: [repoShortName],
         readmePath: "README.md",
@@ -263,77 +364,93 @@ export function createGitHubClient({ token } = {}) {
 
 /**
  * Collect top-starred and recently active skill repositories, verify SKILL.md presence, and fetch raw docs.
- * @param {{ days?: number, top?: number, token?: string }} [options]
+ * @param {{ days?: number, top?: number, token?: string, treeCachePath?: string }} [options]
  */
-export async function collectSkillRepos({ days = 30, top = 10, token } = {}) {
+export async function collectSkillRepos({ days = 30, top = 10, token, treeCachePath = "" } = {}) {
   const client = createGitHubClient({ token });
   const sinceDays = formatDateDaysAgo(days);
 
-  // All-time star leaderboard queries (plain single-qualifier queries compatible with GitHub Search API)
+  // 6 all-time star queries + 2 watchlist queries = 8 total Search calls (within 10 req/min unauth limit)
   const starQueries = [
-    "SKILL.md stars:>=50",
-    "topic:agent-skills stars:>=20",
-    "topic:claude-skills stars:>=20",
+    { q: "SKILL.md stars:>=50", broadTopicOnly: false },
+    { q: "topic:agent-skills stars:>=50", broadTopicOnly: false },
+    { q: "topic:claude-skills stars:>=50", broadTopicOnly: false },
+    { q: "topic:claude-code-skills stars:>=50", broadTopicOnly: false },
+    { q: "topic:codex-skills stars:>=20", broadTopicOnly: false },
+    { q: "topic:skills stars:>=100", broadTopicOnly: true },
   ];
 
-  // Recently active watchlist queries (for weekly star-delta rising board)
   const watchlistQueries = [
-    `SKILL.md pushed:>=${sinceDays} stars:>=15`,
-    `topic:agent-skills pushed:>=${sinceDays} stars:>=10`,
+    { q: `SKILL.md pushed:>=${sinceDays} stars:>=15`, broadTopicOnly: false },
+    { q: `topic:agent-skills pushed:>=${sinceDays} stars:>=10`, broadTopicOnly: false },
   ];
+
+  const taggedBatches = [];
 
   console.log("[Info] 检索高星 Skill 仓库（星标排行 Top 候选）...");
-  const starResults = [];
-  for (const q of starQueries) {
-    starResults.push(...(await client.searchRepos(q, 50)));
+  for (const entry of starQueries) {
+    const items = await client.searchRepos(entry.q, 50);
+    taggedBatches.push({ items, broadTopicOnly: entry.broadTopicOnly });
   }
 
   console.log(`[Info] 检索近 ${days} 天活跃 Skill 仓库（用于本周飙升榜）...`);
-  const watchlistResults = [];
-  for (const q of watchlistQueries) {
-    watchlistResults.push(...(await client.searchRepos(q, 50)));
+  for (const entry of watchlistQueries) {
+    const items = await client.searchRepos(entry.q, 50);
+    taggedBatches.push({ items, broadTopicOnly: entry.broadTopicOnly });
   }
 
-  const starCandidates = mergeCandidates(starResults).sort((a, b) => b.stars - a.stars);
-  const watchlistCandidates = mergeCandidates(watchlistResults).sort((a, b) => b.stars - a.stars);
-  const combinedCandidates = mergeCandidates([...starResults, ...watchlistResults]).sort((a, b) => b.stars - a.stars);
-
+  const combinedCandidates = mergeTaggedCandidates(taggedBatches).sort((a, b) => b.stars - a.stars);
+  const treeCache = loadTreeCache(treeCachePath);
   const inspectionCache = new Map();
-  const concurrency = token ? 5 : 3;
-  const starInspectCap = token ? 35 : 18;
-  const watchInspectCap = token ? 25 : 12;
 
-  async function inspectBatch(candidates, cap) {
-    const toInspect = [];
-    for (const repo of candidates) {
-      const key = repo.fullName.toLowerCase();
-      if (!inspectionCache.has(key) && toInspect.length < cap) {
-        toInspect.push(repo);
-      }
+  let cacheHits = 0;
+  for (const repo of combinedCandidates) {
+    const cacheKey = `${repo.fullName.toLowerCase()}@${repo.pushedAt || ""}`;
+    if (treeCache[cacheKey] && treeCache[cacheKey].inspected) {
+      inspectionCache.set(repo.fullName.toLowerCase(), treeCache[cacheKey]);
+      cacheHits++;
+    }
+  }
+
+  const concurrency = token ? 5 : 3;
+  const inspectCap = token ? 50 : 30;
+  const toInspect = [];
+  for (const repo of combinedCandidates) {
+    const key = repo.fullName.toLowerCase();
+    if (!inspectionCache.has(key) && toInspect.length < inspectCap) {
+      toInspect.push(repo);
+    }
+  }
+
+  console.log(
+    `[Info] 校验候选仓库 SKILL.md（共 ${combinedCandidates.length} 候选，命中缓存 ${cacheHits}，待校验 ${toInspect.length}）...`
+  );
+
+  await runWithConcurrency(toInspect, concurrency, async (repo) => {
+    const key = repo.fullName.toLowerCase();
+    const cacheKey = `${key}@${repo.pushedAt || ""}`;
+
+    if (
+      client.state.coreRateLimited ||
+      (client.state.coreRemaining !== null && client.state.coreRemaining <= 2)
+    ) {
+      const rawFallback = await client.probeRawSkill(repo.fullName, repo.defaultBranch);
+      inspectionCache.set(key, rawFallback);
+      return;
     }
 
-    await runWithConcurrency(toInspect, concurrency, async (repo) => {
-      const key = repo.fullName.toLowerCase();
-      if (
-        client.state.coreRateLimited ||
-        (client.state.coreRemaining !== null && client.state.coreRemaining <= 2)
-      ) {
-        const rawFallback = await client.probeRawSkill(repo.fullName, repo.defaultBranch);
-        inspectionCache.set(key, rawFallback);
-        return;
-      }
-      const tree = await client.inspectRepoTree(repo.fullName, repo.defaultBranch);
-      if (!tree.inspected && client.state.coreRateLimited) {
-        inspectionCache.set(key, await client.probeRawSkill(repo.fullName, repo.defaultBranch));
-      } else {
-        inspectionCache.set(key, tree);
-      }
-    });
-  }
+    const tree = await client.inspectRepoTree(repo.fullName, repo.defaultBranch);
+    if (tree.inspected) {
+      inspectionCache.set(key, tree);
+      treeCache[cacheKey] = tree;
+    } else if (client.state.coreRateLimited) {
+      inspectionCache.set(key, await client.probeRawSkill(repo.fullName, repo.defaultBranch));
+    } else {
+      inspectionCache.set(key, tree);
+    }
+  });
 
-  console.log(`[Info] 校验候选仓库 SKILL.md（星标候选 ${starCandidates.length}，活跃候选 ${watchlistCandidates.length}）...`);
-  await inspectBatch(starCandidates, starInspectCap);
-  await inspectBatch(watchlistCandidates, watchInspectCap);
+  saveTreeCache(treeCachePath, treeCache);
 
   function attachTree(repo) {
     const tree = inspectionCache.get(repo.fullName.toLowerCase()) || {
@@ -347,38 +464,25 @@ export async function collectSkillRepos({ days = 30, top = 10, token } = {}) {
     };
     return {
       ...repo,
-      verifiedSkill: tree.verifiedSkill,
-      skillFiles: tree.skillFiles,
-      skillNames: tree.skillNames,
-      skillCount: tree.skillFiles.length,
-      primarySkillPath: tree.skillFiles[0] || "",
-      secondarySkillPath: tree.skillFiles[1] || "",
-      readmePath: tree.readmePath,
-      hasSecondaryMarker: tree.hasSecondaryMarker,
-      kind: tree.kind,
+      inspected: Boolean(tree.inspected),
+      verifiedSkill: Boolean(tree.verifiedSkill),
+      skillFiles: tree.skillFiles || [],
+      skillNames: tree.skillNames || [],
+      skillCount: (tree.skillFiles || []).length,
+      primarySkillPath: (tree.skillFiles || [])[0] || "",
+      secondarySkillPath: (tree.skillFiles || [])[1] || "",
+      readmePath: tree.readmePath || "README.md",
+      hasSecondaryMarker: Boolean(tree.hasSecondaryMarker),
+      kind: tree.kind || "ecosystem",
     };
   }
 
-  function isPureAwesomeList(repo) {
-    return /^awesome-/i.test(repo.name) && !repo.verifiedSkill;
-  }
-
-  const enrichedAll = combinedCandidates.map(attachTree).filter((repo) => !isPureAwesomeList(repo));
-
-  const starRepos = [...enrichedAll]
-    .sort((a, b) => {
-      if (a.verifiedSkill !== b.verifiedSkill) return a.verifiedSkill ? -1 : 1;
-      return b.stars - a.stars;
-    })
-    .slice(0, top);
+  const enrichedAll = combinedCandidates.map(attachTree);
+  const { starRepos, watchlistRepos } = selectQualifiedRepos(enrichedAll, { top });
 
   if (starRepos.length === 0) {
     console.warn("[Warn] 星标排行未检索到符合条件的仓库，请检查检索条件或 GitHub Search 额度。");
   }
-
-  const watchlistRepos = enrichedAll.filter(
-    (repo) => repo.verifiedSkill || repo.hasSecondaryMarker || !inspectionCache.has(repo.fullName.toLowerCase())
-  );
 
   // Fetch raw SKILL.md and README.md for top star + top watchlist candidates (zero REST API quota)
   const docTargetsMap = new Map();

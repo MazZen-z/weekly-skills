@@ -89,6 +89,34 @@ export function parseSkillFrontmatter(markdown) {
 }
 
 /**
+ * Decode common HTML entities (named & numeric) cleanly.
+ * @param {string} value
+ */
+export function decodeHtmlEntities(value) {
+  if (!value || typeof value !== "string") return "";
+  return value
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&middot;/gi, "·")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\d+);/g, (_, num) => {
+      const code = Number.parseInt(num, 10);
+      if (code === 160 || code < 32) return " ";
+      return String.fromCodePoint(code);
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16);
+      if (code === 160 || code < 32) return " ";
+      return String.fromCodePoint(code);
+    });
+}
+
+/**
  * Strip markdown/HTML noise and collapse whitespace into clean readable text.
  * @param {string} md
  * @param {number} [maxChars]
@@ -102,14 +130,15 @@ export function cleanMarkdownText(md, maxChars = 240) {
     .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^\s*\|.*\|\s*$/gm, " ")
+    .replace(/^\s*[-*_]{3,}\s*$/gm, " ")
     .replace(/^\s{0,3}#{1,6}\s+/gm, "")
     .replace(/^\s*[-*>]\s+/gm, "")
     .replace(/`([^`]+)`/g, "$1")
     .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\*([^*]+)\*/g, "$1")
-    .replace(/\r?\n+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/\*([^*]+)\*/g, "$1");
+
+  text = decodeHtmlEntities(text).replace(/\r?\n+/g, " ").replace(/\s+/g, " ").trim();
 
   if (text.length > maxChars) {
     return `${text.slice(0, maxChars).trim()}...`;
@@ -205,16 +234,38 @@ export function saveSummaryCache(cachePath, cache) {
   fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2), "utf8");
 }
 
-function extractUsageParagraph(skillBody, readmeText) {
-  const sources = [skillBody, readmeText].filter(Boolean);
+function isLowQualitySnippet(text, contentText = "") {
+  if (!text) return true;
+  const meaningful = text.replace(/[\s\p{P}\p{S}]+/gu, "");
+  if (meaningful.length < 18) return true;
+  if (/^https?:\/\//i.test(text)) return true;
+  if (/^(!|~\/|\$\s|npx\s|npm\s|pnpm\s|yarn\s|git\s|curl\s|pip\s|uv\s|brew\s|cd\s|export\s)/i.test(text)) {
+    return true;
+  }
+  if (/\s--skill\s|\bbin\/[a-z0-9_-]+/i.test(text)) return true;
+  if (/^(if the line above|replace with description|run this once)/i.test(text)) return true;
+  if ((text.match(/[·|]/g) || []).length >= 2) return true;
+  if (/^[「“"']/.test(text) && /(?:——|—)/.test(text)) return true;
+
+  if (contentText) {
+    const normA = text.toLowerCase().replace(/\s+/g, "").slice(0, 60);
+    const normB = contentText.toLowerCase().replace(/\s+/g, "");
+    if (normA.length >= 16 && normB.includes(normA)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function extractUsageParagraph(primarySrc, secondarySrc, contentText, repo) {
+  const sources = [primarySrc, secondarySrc].filter(Boolean);
   for (const src of sources) {
-    // Look for "When to use" / "Usage" / "Use cases" / "使用场景" section first
     const sectionMatch = src.match(
-      /(?:^|\n)#{1,4}\s*(?:when to use|usage|use cases|purpose|适用场景|主要用处|用法|功能)[^\n]*\r?\n+([\s\S]{20,600}?)(?=\r?\n#{1,4}\s|\n```|$)/i
+      /(?:^|\n)#{1,4}\s*(?:when to use|usage|use cases|features|what it does|overview|why|purpose|适用场景|主要用处|核心功能|功能介绍|简介)[^\n]*\r?\n+([\s\S]{20,700}?)(?=\r?\n#{1,4}\s|\n```|$)/i
     );
     if (sectionMatch) {
       const cleaned = cleanMarkdownText(sectionMatch[1], 220);
-      if (cleaned.length >= 16) return cleaned;
+      if (!isLowQualitySnippet(cleaned, contentText)) return cleaned;
     }
   }
 
@@ -222,25 +273,39 @@ function extractUsageParagraph(skillBody, readmeText) {
     const paragraphs = src
       .replace(/```[\s\S]*?```/g, "")
       .split(/\r?\n\s*\r?\n/)
+      .filter((p) => !/^\s*#{1,6}\s/.test(p))
       .map((p) => cleanMarkdownText(p, 220))
-      .filter((p) => p.length >= 25 && !/^https?:\/\//i.test(p));
+      .filter((p) => !isLowQualitySnippet(p, contentText));
     if (paragraphs.length > 0) {
       return paragraphs[0];
     }
   }
 
-  return "点击下方链接查看 SKILL.md 或仓库 README 获取详细用法。";
+  if (repo.skillCount > 1 && Array.isArray(repo.skillNames) && repo.skillNames.length > 0) {
+    const sample = repo.skillNames.slice(0, 3).join("、");
+    return `收录 ${repo.skillCount} 个可复用 Agent Skill（如 ${sample}），可通过下方命令安装并在 Claude Code / Codex / Cursor 等客户端中使用。`;
+  }
+  if (repo.skillCount === 1) {
+    return "独立 SKILL.md 技能包，支持通过下方命令一键安装，点击 SKILL.md 可查看完整触发条件与工作流说明。";
+  }
+  return "面向 AI Agent 的技能与工具仓库，点击仓库链接或 README 查看安装配置与具体使用场景。";
 }
 
 function buildFallbackSummary(repo, skillMeta) {
-  let content = cleanMarkdownText(skillMeta.description, 220) || cleanMarkdownText(repo.description, 220) || "暂无仓库简介";
-  if (repo.skillCount > 1 && Array.isArray(repo.skillNames) && repo.skillNames.length > 0) {
+  const isCollection = repo.skillCount > 1;
+  let content = isCollection
+    ? cleanMarkdownText(repo.description, 220) || cleanMarkdownText(skillMeta.description, 220) || "暂无仓库简介"
+    : cleanMarkdownText(skillMeta.description, 220) || cleanMarkdownText(repo.description, 220) || "暂无仓库简介";
+
+  if (isCollection && Array.isArray(repo.skillNames) && repo.skillNames.length > 0) {
     const sample = repo.skillNames.slice(0, 4).join("、");
     const suffix = repo.skillCount > 4 ? "等" : "";
     content = `包含 ${repo.skillCount} 个 Skill（${sample}${suffix}）。${content}`;
   }
 
-  const usage = extractUsageParagraph(skillMeta.body, repo.readmeText);
+  const usage = isCollection
+    ? extractUsageParagraph(repo.readmeText, skillMeta.body, content, repo)
+    : extractUsageParagraph(skillMeta.body, repo.readmeText, content, repo);
   const category = inferCategory(repo, skillMeta, repo.readmeText);
 
   return { content, usage, category };
@@ -313,7 +378,7 @@ export async function summarizeRepos(
 
   for (const repo of repos) {
     const skillMeta = parseSkillFrontmatter(repo.primarySkillText || "");
-    const cacheKey = `${repo.fullName}@${repo.pushedAt || "unknown"}@${useLlm ? model : "fallback"}`;
+    const cacheKey = `${repo.fullName}@${repo.pushedAt || "unknown"}@${useLlm ? model : "fallback-v3"}`;
 
     let summary = cache[cacheKey];
     if (!summary || !summary.content || !summary.usage) {

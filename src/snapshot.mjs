@@ -54,10 +54,7 @@ export function computeRisingBoard(watchlistRepos, previousSnapshot, top = 10) {
   if (!previousSnapshot || !previousSnapshot.repos) {
     const items = watchlistRepos
       .map((repo) => ({ ...repo, starDelta: null }))
-      .sort((a, b) => {
-        if (a.verifiedSkill !== b.verifiedSkill) return a.verifiedSkill ? -1 : 1;
-        return b.stars - a.stars;
-      })
+      .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0))
       .slice(0, top);
 
     return {
@@ -84,10 +81,7 @@ export function computeRisingBoard(watchlistRepos, previousSnapshot, top = 10) {
   const seen = new Set(withPositiveDelta.map((r) => r.fullName.toLowerCase()));
   const remainder = enriched
     .filter((r) => !seen.has(r.fullName.toLowerCase()))
-    .sort((a, b) => {
-      if (a.verifiedSkill !== b.verifiedSkill) return a.verifiedSkill ? -1 : 1;
-      return b.stars - a.stars;
-    });
+    .sort((a, b) => (b.stars ?? 0) - (a.stars ?? 0));
 
   return {
     hasPreviousSnapshot: true,

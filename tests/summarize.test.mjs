@@ -121,3 +121,53 @@ test("summarizeRepos builds fallback summaries for single and collection skills 
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
 });
+
+test("cleanMarkdownText decodes HTML entities and summarizeRepos skips shell commands and epigraphs", async () => {
+  const cleaned = cleanMarkdownText("Hello&nbsp;&nbsp;World &amp; &quot;AI&quot;", 100);
+  assert.equal(cleaned, 'Hello World & "AI"');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ws-sum2-"));
+  const cachePath = path.join(tmpDir, "summaries.json");
+
+  const repos = [
+    {
+      fullName: "acme/cli-heavy-skill",
+      url: "https://github.com/acme/cli-heavy-skill",
+      description: "Skill that automates code reviews",
+      pushedAt: "2026-12-04T00:00:00Z",
+      topics: ["agent-skills"],
+      kind: "single",
+      skillCount: 1,
+      skillNames: ["cli-heavy-skill"],
+      primarySkillText: `---\nname: cli-heavy-skill\ndescription: Skill that automates code reviews\n---\n\n!~/.claude/skills/cli/bin/load --skill "cli"\n\n「写不进去的那部分，才是你真正的护城河。」——作者`,
+      readmeText: "&nbsp;&nbsp;&nbsp;&nbsp;\n\n## Usage\nAutomatically reviews pull requests and suggests fixes before merging.",
+    },
+  ];
+
+  const [res] = await summarizeRepos(repos, { noLlm: true, cachePath });
+  assert.doesNotMatch(res.usage, /&nbsp;|!~\/|护城河/);
+  assert.match(res.usage, /Automatically reviews pull requests/);
+
+  const collectionRepos = [
+    {
+      fullName: "acme/multi-pack",
+      url: "https://github.com/acme/multi-pack",
+      description: "Official collection of coding skills",
+      pushedAt: "2026-12-04T00:00:00Z",
+      topics: ["agent-skills"],
+      kind: "collection",
+      skillCount: 2,
+      skillNames: ["alpha", "beta"],
+      primarySkillText: "---\nname: template\ndescription: Replace with description of the skill.\n---\n\nIf the line above is not shown, run this.",
+      readmeText: "Website: example.com &middot; Docs: docs.example.com &middot; Community: discord\n\nProvides curated workflows for planning, debugging, and shipping production software.",
+    },
+  ];
+
+  const [colRes] = await summarizeRepos(collectionRepos, { noLlm: true, cachePath });
+  assert.match(colRes.content, /Official collection of coding skills/);
+  assert.doesNotMatch(colRes.content, /Replace with description/);
+  assert.match(colRes.usage, /Provides curated workflows/);
+  assert.doesNotMatch(colRes.usage, /Website:|If the line above/);
+
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});

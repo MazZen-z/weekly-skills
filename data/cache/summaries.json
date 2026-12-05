@@ -316,5 +316,125 @@
     "usage": "A self-contained Claude skill bundle for bug hunting and external red-team work · 85 skills · 16 slash commands · 681 disclosed-report patterns (633 now individually cited & auditable) across 24 core vulnerability classe...",
     "category": "调试测试",
     "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-05T05:47:43Z@fallback-v2": {
+    "content": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/GkcryMnJDM",
+    "usage": "See a feature you like. Understand how it works, down to the binary level.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "obra/superpowers@2026-11-28T05:13:56Z@fallback-v2": {
+    "content": "包含 15 个 Skill（brainstorming、diagnosing-superpowers、dispatching-parallel-agents、executing-plans等）。You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+    "usage": "You are very good at building. You build what you believe your human partner wants, and that belief is usually thinner than it feels. This skill is for finding out what they actually want, and why, before anything gets b...",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "DietrichGebert/ponytail@2026-11-22T02:31:58Z@fallback-v2": {
+    "content": "包含 12 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Quality audit of a whole repo: bugs, security holes, what breaks under real load, risky code without tests, slow paths, and what to delete, merge or split. Ranked, each finding explained in plain English. One-shot report...",
+    "usage": "Audit the whole repo like the senior developer who just inherited it and will be paged when it breaks. Order of importance: correct, safe, holds under load, tested, fast, lean. Lean still matters: every extra line must b...",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "anthropics/skills@2026-12-04T17:29:03Z@fallback-v2": {
+    "content": "包含 20 个 Skill（template、academy-guide、algorithmic-art、brand-guidelines等）。Replace with description of the skill and when Claude should use it.",
+    "usage": "Note: This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see agentskills.io.",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "langgenius/dify@2026-12-05T05:44:04Z@fallback-v2": {
+    "content": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "usage": "Dify Cloud · Self-hosting · Documentation · Dify edition overview",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "Graphify-Labs/graphify@2026-12-03T21:34:32Z@fallback-v2": {
+    "content": "包含 2 个 Skill（graphify、graphify）。Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained,...",
+    "usage": "Website: graphify.com &middot; Docs: docs.graphify.com",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-05T00:32:36Z@fallback-v2": {
+    "content": "包含 73 个 Skill（gstack、autoplan、benchmark-models、benchmark等）。Picks the right gstack skill: planning, review, QA, shipping, docs, security or design. Use for: gstack, which gstack skill, route this with gstack. (gstack)",
+    "usage": "If the line above is not the start output, run this once; otherwise it already ran:",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "Leonxlnx/taste-skill@2026-12-04T13:41:16Z@fallback-v2": {
+    "content": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs...",
+    "usage": "Build the website a good company would ship: it says plainly what is sold, shows the real thing on every screen, and looks made for this client, not from a template and not like an art piece. figma.com and x.ai are the b...",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "addyosmani/agent-skills@2026-12-03T05:46:19Z@fallback-v2": {
+    "content": "包含 26 个 Skill（accessibility-engineering、api-and-interface-design、browser-testing-with-devtools、ci-cd-and-automation等）。Audits existing interfaces for WCAG 2.2 AA conformance and remediates the violations found. Use when auditing a page or component for accessibility, running axe-core or pa11y, triaging a11y violations, or checking screen...",
+    "usage": "Accessibility is not a polish step — it's a legal requirement in many jurisdictions, an engineering quality standard, and a prerequisite for shipping. This skill audits existing interfaces, triages the findings, and reme...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-05T03:00:08Z@fallback-v2": {
+    "content": "包含 27 个 Skill（impeccable、impeccable、impeccable、impeccable等）。Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, setti...",
+    "usage": "This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the cli...",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-05T05:50:11Z@fallback-v3": {
+    "content": "包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/GkcryMnJDM",
+    "usage": "See a feature you like. Understand how it works, down to the binary level.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "obra/superpowers@2026-11-28T05:13:56Z@fallback-v3": {
+    "content": "包含 15 个 Skill（brainstorming、diagnosing-superpowers、dispatching-parallel-agents、executing-plans等）。An agentic skills framework & software development methodology that works.",
+    "usage": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "DietrichGebert/ponytail@2026-11-22T02:31:58Z@fallback-v3": {
+    "content": "包含 12 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "usage": "He says nothing. He writes one line. It works.",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "anthropics/skills@2026-12-04T17:29:03Z@fallback-v3": {
+    "content": "包含 20 个 Skill（template、academy-guide、algorithmic-art、brand-guidelines等）。Public repository for Agent Skills",
+    "usage": "Note: This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see agentskills.io.",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
+  },
+  "Graphify-Labs/graphify@2026-12-03T21:34:32Z@fallback-v3": {
+    "content": "包含 2 个 Skill（graphify、graphify）。Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained,...",
+    "usage": "Website: graphify.com · Docs: docs.graphify.com",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-05T00:32:36Z@fallback-v3": {
+    "content": "包含 73 个 Skill（gstack、autoplan、benchmark-models、benchmark等）。Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "usage": "gstack: ship agent-written code you can trust. Review that catches blocking bugs, a guard that catches destructive commands, and a PR that carries its own evidence. gstack tests itself in public against the same model ru...",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "Leonxlnx/taste-skill@2026-12-04T13:41:16Z@fallback-v3": {
+    "content": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs...",
+    "usage": "Build the website a good company would ship: it says plainly what is sold, shows the real thing on every screen, and looks made for this client, not from a template and not like an art piece. figma.com and x.ai are the b...",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "addyosmani/agent-skills@2026-12-03T05:46:19Z@fallback-v3": {
+    "content": "包含 26 个 Skill（accessibility-engineering、api-and-interface-design、browser-testing-with-devtools、ci-cd-and-automation等）。Production-grade engineering skills for AI coding agents.",
+    "usage": "Accessibility is not a polish step — it's a legal requirement in many jurisdictions, an engineering quality standard, and a prerequisite for shipping. This skill audits existing interfaces, triages the findings, and reme...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-05T03:00:08Z@fallback-v3": {
+    "content": "包含 27 个 Skill（impeccable、impeccable、impeccable、impeccable等）。The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "usage": "The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with critique and audit.",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "thedotmack/claude-mem@2026-12-05T02:00:14Z@fallback-v3": {
+    "content": "包含 47 个 Skill（openclaw、community-sweep、agent-cost-report、install等）。Persistent Context Across Sessions for Every Agent – Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, C...",
+    "usage": "🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština • 🇳🇱 Nederlands • 🇹🇷 T...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
   }
 }

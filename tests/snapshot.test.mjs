@@ -36,7 +36,7 @@ test("findPreviousSnapshot skips current and future weeks and picks latest prior
 test("computeRisingBoard works without prior snapshot and with prior snapshot deltas", () => {
   const watchlist = [
     { fullName: "a/one", stars: 100, verifiedSkill: true },
-    { fullName: "b/two", stars: 250, verifiedSkill: true },
+    { fullName: "b/two", stars: 250, verifiedSkill: false },
     { fullName: "c/three", stars: 180, verifiedSkill: true },
   ];
 
