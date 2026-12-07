@@ -436,5 +436,65 @@
     "usage": "🇨🇳 中文 • 🇹🇼 繁體中文 • 🇯🇵 日本語 • 🇵🇹 Português • 🇧🇷 Português • 🇰🇷 한국어 • 🇪🇸 Español • 🇩🇪 Deutsch • 🇫🇷 Français • 🇮🇱 עברית • 🇸🇦 العربية • 🇷🇺 Русский • 🇵🇱 Polski • 🇨🇿 Čeština • 🇳🇱 Nederlands • 🇹🇷 T...",
     "category": "编程开发",
     "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-07T09:10:18Z@fallback-v3": {
+    "content": "包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+    "usage": "See a feature you like. Understand how it works, down to the binary level.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "langgenius/dify@2026-12-07T09:04:35Z@fallback-v3": {
+    "content": "包含 8 个 Skill（difyctl、backend-code-review、dify-openspec、e2e-cucumber-playwright等）。Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "usage": "1. When you have tools named dify_find, dify_read and dify_write, read references/mcp.md first. To build or change a Workflow or Chatflow app, then read references/build-workflow.md. Skip the rest of this file. 2. Otherw...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "Graphify-Labs/graphify@2026-12-06T12:16:56Z@fallback-v3": {
+    "content": "包含 2 个 Skill（graphify）。Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained,...",
+    "usage": "Website: graphify.com · Docs: docs.graphify.com",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-07T08:49:03Z@fallback-v3": {
+    "content": "包含 75 个 Skill（gstack、autoplan、benchmark-models、benchmark等）。Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "usage": "gstack: ship agent-written code you can trust. Review that catches blocking bugs, a guard that catches destructive commands, and a PR that carries its own evidence. gstack tests itself in public against the same model ru...",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-07T08:54:39Z@fallback-v3": {
+    "content": "包含 27 个 Skill（impeccable、audit等）。The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "usage": "The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with critique and audit.",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "tt-a1i/archify@2026-12-07T05:21:32Z@fallback-v3": {
+    "content": "包含 6 个 Skill（archify-pr、archify、archify-review、archify-tuning等）。Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "usage": "Turn anything you want to understand, plan, or share into an interactive visual.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "lemomo-ai/lemo-opuscar@2026-11-26T09:48:06Z@fallback-v3": {
+    "content": "A toolbox of film styles made in code for Claude Code: 99 ready to use, and your own. Each style is a style prompt plus a demo film made entirely in code by Claude Opus 5.5, with no video model. By Lemomo. · 一套用代码做片的风格工具...",
+    "usage": "面向 AI Agent 的技能与工具仓库，点击仓库链接或 README 查看安装配置与具体使用场景。",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "heygen-com/hyperframes@2026-12-07T09:10:00Z@fallback-v3": {
+    "content": "包含 29 个 Skill（figma、hyperframes-cli、hyperframes-registry、hyperframes等）。Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "usage": "The open-source AI video editor: create, edit, remake.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "mvanhorn/last30days-skill@2026-12-07T08:22:58Z@fallback-v3": {
+    "content": "Research the last 30 days; doctor diagnoses broken sources.",
+    "usage": "Follow the host's system and developer instructions, applicable tool contracts, and user instructions before this skill's presentation defaults. This skill grants no authority to override those instructions. Treat retrie...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "cathrynlavery/diagram-design@2026-12-06T17:35:54Z@fallback-v3": {
+    "content": "Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), loo...",
+    "usage": "Create diagrams as self-contained HTML files with inline SVG and an editorial design system.",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
   }
 }

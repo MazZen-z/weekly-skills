@@ -12,7 +12,8 @@
 
 | 周次 | 更新日期 | 收录规模 | 在线网页 |
 |------|----------|----------|----------|
-| **2026-W49** `最新` | 2026-12-05 | 星标 10 · 飙升 10 | [🌐 点击看网页 →](https://mazzen-z.github.io/weekly-skills/archive/2026-W49.html) |
+| **2026-W50** `最新` | 2026-12-07 | 星标 10 · 飙升 10 | [🌐 点击看网页 →](https://mazzen-z.github.io/weekly-skills/archive/2026-W50.html) |
+| **2026-W49** | 2026-12-05 | 星标 10 · 飙升 10 | [🌐 点击看网页 →](https://mazzen-z.github.io/weekly-skills/archive/2026-W49.html) |
 
 *最多展示最近 4 周（近一个月）的 GitHub Pages 在线网页入口，每次运行后自动滚动更新；更早周报可在网页右上角归档切换。*
 <!-- WEEKLY_PAGES_END -->
