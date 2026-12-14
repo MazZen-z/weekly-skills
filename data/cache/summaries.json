@@ -496,5 +496,77 @@
     "usage": "Create diagrams as self-contained HTML files with inline SVG and an editorial design system.",
     "category": "Agent工作流",
     "summarizedBy": "fallback"
+  },
+  "morluto/rea@2026-12-14T14:57:21Z@fallback-v3": {
+    "content": "包含 8 个 Skill（rea-analysis-optimization、rea-artifact-format、rea-bug-fix、rea-changelog-update等）。Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+    "usage": "See a feature you like. Understand how it works, down to the binary level.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "obra/superpowers@2026-12-12T00:33:23Z@fallback-v3": {
+    "content": "包含 15 个 Skill（brainstorming、diagnosing-superpowers、dispatching-parallel-agents、executing-plans等）。An agentic skills framework & software development methodology that works.",
+    "usage": "Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "DietrichGebert/ponytail@2026-12-14T14:57:40Z@fallback-v3": {
+    "content": "包含 14 个 Skill（ponytail-audit、ponytail-debt、ponytail-gain、ponytail-help等）。Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+    "usage": "He says nothing. He writes one line. It works.",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "langgenius/dify@2026-12-14T14:56:02Z@fallback-v3": {
+    "content": "包含 8 个 Skill（difyctl、backend-code-review、dify-openspec、e2e-cucumber-playwright等）。Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+    "usage": "1. When you have tools named dify_find, dify_read and dify_write, read references/mcp.md first. To build or change a Workflow or Chatflow app, then read references/build-workflow.md. Skip the rest of this file. 2. Otherw...",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "Graphify-Labs/graphify@2026-12-13T21:58:48Z@fallback-v3": {
+    "content": "包含 2 个 Skill（graphify）。Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained,...",
+    "usage": "Website: graphify.com · Docs: docs.graphify.com",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "garrytan/gstack@2026-12-14T14:58:54Z@fallback-v3": {
+    "content": "包含 75 个 Skill（gstack、autoplan、benchmark-models、benchmark等）。Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "usage": "gstack: ship agent-written code you can trust. Review that catches blocking bugs, a guard that catches destructive commands, and a PR that carries its own evidence. gstack tests itself in public against the same model ru...",
+    "category": "调试测试",
+    "summarizedBy": "fallback"
+  },
+  "Leonxlnx/taste-skill@2026-12-14T13:49:42Z@fallback-v3": {
+    "content": "tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.ai: plain copy in a voice of its own, one system, one section per screen, equal edges, real photographs...",
+    "usage": "Build the website a good company would ship: it says plainly what is sold, shows the real thing on every screen, and looks made for this client, not from a template and not like an art piece. figma.com and x.ai are the b...",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "pbakaus/impeccable@2026-12-14T14:48:06Z@fallback-v3": {
+    "content": "包含 27 个 Skill（impeccable、audit等）。The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+    "usage": "The bar for what you ship when you build with AI agents. Inside your agent, Impeccable removes slop, improves what's there, creates what's new, and checks the result with critique and audit.",
+    "category": "前端设计",
+    "summarizedBy": "fallback"
+  },
+  "heygen-com/hyperframes@2026-12-14T14:59:38Z@fallback-v3": {
+    "content": "包含 30 个 Skill（figma、hyperframes-cli、hyperframes-registry、hyperframes等）。Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "usage": "The open-source AI video editor: create, edit, remake.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "tt-a1i/archify@2026-12-14T13:57:55Z@fallback-v3": {
+    "content": "包含 6 个 Skill（archify-pr、archify、archify-review、archify-tuning等）。Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+    "usage": "Turn anything you want to understand, plan, or share into an interactive visual.",
+    "category": "编程开发",
+    "summarizedBy": "fallback"
+  },
+  "mksglu/context-mode@2026-12-14T14:50:57Z@fallback-v3": {
+    "content": "包含 13 个 Skill（ctx-doctor、ctx-stats、ctx-upgrade、release等）。Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI a...",
+    "usage": "收录 13 个可复用 Agent Skill（如 ctx-doctor、ctx-stats、ctx-upgrade），可通过下方命令安装并在 Claude Code / Codex / Cursor 等客户端中使用。",
+    "category": "Agent工作流",
+    "summarizedBy": "fallback"
+  },
+  "blader/humanizer@2026-12-13T07:49:04Z@fallback-v3": {
+    "content": "包含 2 个 Skill（humanizer）。Agent skill that removes signs of AI-generated writing from text",
+    "usage": "Make AI writing sound like you. An editing skill for English prose.",
+    "category": "文档写作",
+    "summarizedBy": "fallback"
   }
 }
